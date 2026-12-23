@@ -3,7 +3,7 @@
   "name": "quartierinews",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./pubblico", "binding": "ASSETS" },
+  "assets": { "directory": "./pubblico", "binding": "ASSETS", "run_worker_first": ["/"] },
   "d1_databases": [{ "binding": "DB", "database_name": "quartierinews-avvisami", "database_id": "de2fa2f7-805f-45d2-8eb5-6ebbe567354a" }],
   "ratelimits": [{ "name": "FRENO", "namespace_id": "4801", "simple": { "limit": 10, "period": 60 } }],
   "triggers": { "crons": ["17 * * * *"] },

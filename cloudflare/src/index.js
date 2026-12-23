@@ -50,8 +50,10 @@ async function iscrivi(req, env, ctx, url) {
 export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
+    if (url.protocol === 'http:' && url.hostname.endsWith('quartierinews.it')) { url.protocol = 'https:'; return Response.redirect(url, 301); }
     if (url.pathname === '/api/avvisami') return req.method === 'POST' ? iscrivi(req, env, ctx, url) : new Response('Solo POST', { status: 405, headers: { allow: 'POST' } });
     if (req.method !== 'GET' && req.method !== 'HEAD') return new Response(null, { status: 405 });
+    if (url.pathname === '/') return env.ASSETS.fetch(req);
     let s = ''; try { s = slug(decodeURIComponent(url.pathname)); } catch {}
     const l = !url.pathname.slice(1).replace(/\/$/, '').includes('/') && LUOGHI[s];
     if (l) {
