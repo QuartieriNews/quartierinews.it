@@ -8,6 +8,7 @@
   "ratelimits": [{ "name": "FRENO", "namespace_id": "4801", "simple": { "limit": 10, "period": 60 } }],
   "triggers": { "crons": ["17 * * * *"] },
   "observability": { "enabled": true },
+  "routes": [{ "pattern": "quartierinews.it", "custom_domain": true }, { "pattern": "www.quartierinews.it", "custom_domain": true }],
   "workers_dev": true,
   "preview_urls": false
 }
