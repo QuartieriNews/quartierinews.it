@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quartieri News · Tutta Roma da vicino</title>
+<meta name="description" content="Il giornale di ogni quartiere di Roma. Apre presto: intanto scrivi il tuo quartiere e volaci dentro.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quartierinews.it/">
+<meta property="og:title" content="Quartieri News · Tutta Roma da vicino">
+<meta property="og:description" content="Scrivi il tuo quartiere e volaci dentro. Il giornale di ogni quartiere di Roma apre presto.">
+<meta property="og:image" content="https://quartierinews.it/roma/anteprima.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a5fb4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a6fd0'/%3E%3Cpath d='M8 50h48v6H8z' fill='%230d2347'/%3E%3Cpath d='M12 50V32h9v18zM24 50V20h11v30zM38 50V28h7v22zM47 50V37h6v13z' fill='%23f3e3c4'/%3E%3Cpath d='M21 50V32l3 2v16zM35 50V20l3 4v26z' fill='%23c9845f'/%3E%3C/svg%3E">
+<style>
+/* IDEA: il plastico di Roma. Ogni edificio vero, sotto la luce dell'ora vera; il nome del quartiere sorge dietro i tetti.
+   Bebas Neue per i nomi, Instrument Serif corsivo per «Da vicino», Inter per il resto: gli stessi caratteri dei reel. */
+@font-face{font-family:"Bebas Neue";src:url(data:font/woff2;base64,__BEBAS__) format("woff2");font-display:block}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(data:font/woff2;base64,__ISERIF__) format("woff2");font-display:block}
+@font-face{font-family:"Inter";font-weight:100 900;src:url(data:font/woff2;base64,__INTER__) format("woff2");font-display:swap}
+:root{color-scheme:dark;--ink:#0d2042;--paper:#fff;--sole:#ffc93c;--basalto:#161d28;--testo:#f4f1ea;--tenue:rgba(244,241,234,.66);--b:"Bebas Neue",Impact,"Arial Narrow",sans-serif;--s:"Instrument Serif",Georgia,serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:var(--basalto);scroll-behavior:smooth}
+body{margin:0;background:var(--basalto);color:var(--testo);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sole);outline-offset:3px;border-radius:8px}
+#scena{position:relative;height:100vh;height:100svh;min-height:540px;overflow:hidden;isolation:isolate;background:#4d9be6;user-select:none;-webkit-user-select:none}
+#cielo,#stelle,#nome,#c{position:absolute;inset:0;width:100%;height:100%}
+#stelle{opacity:0}
+#nome{pointer-events:none}
+#nome h1{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;color:#fff;font-weight:400}
+#nome .su{display:block;font:italic 400 clamp(30px,5.2vmin,58px)/1 var(--s);text-shadow:0 1px 14px rgba(8,30,70,.28);transition:opacity .5s}
+#nome .n{display:block;font:400 100px/.86 var(--b);letter-spacing:.005em;overflow:hidden;padding:.05em .04em 0;margin-top:.02em}
+#nome .n b{display:block;font-weight:400;transition:transform 1.25s cubic-bezier(.16,.84,.3,1),opacity .4s;white-space:nowrap}
+#nome.giu .n b{transform:translateY(106%);transition:transform .55s cubic-bezier(.6,0,.9,.4)}
+#nome.giu .su{opacity:0}
+#c{touch-action:pan-y;cursor:grab;outline-offset:-4px}#c.preso{cursor:grabbing}
+#targhe{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.t{position:absolute;left:0;top:0;border:0;padding:0;background:none;pointer-events:auto;cursor:pointer;opacity:0;transition:opacity .45s;will-change:transform}
+.t.on{opacity:1}
+.t span{position:absolute;left:0;bottom:16px;transform:translateX(-50%);background:#fff;color:var(--ink);font:600 13px/1 Inter,sans-serif;padding:6px 8px;border-radius:5px;white-space:nowrap;box-shadow:0 3px 10px rgba(8,22,50,.28)}
+.t::before{content:"";position:absolute;left:-.75px;bottom:0;width:1.5px;height:16px;background:#fff}
+.t::after{content:"";position:absolute;left:-24px;bottom:-4px;width:48px;height:48px}
+.t:hover span{background:var(--sole)}
+#alto{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:max(16px,env(safe-area-inset-top,0px)) max(4vw,16px,env(safe-area-inset-right,0px)) 0 max(4vw,16px,env(safe-area-inset-left,0px));pointer-events:none}
+#alto>*{pointer-events:auto}
+.marca{color:#fff;text-shadow:0 1px 10px rgba(8,30,70,.35)}
+.marca b{display:block;font:400 30px/1 var(--b);letter-spacing:.03em}
+.marca span{display:block;font-size:15px;line-height:1.35;font-weight:500;margin-top:3px;max-width:19em}
+#ora{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px 0 11px;border:0;border-radius:22px;background:rgba(10,26,56,.42);color:#fff;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap}
+#ora:hover{background:rgba(10,26,56,.62)}
+#luce{position:absolute;right:max(4vw,16px);top:70px;width:min(340px,calc(100% - 32px));background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px 12px;box-shadow:0 14px 40px rgba(8,22,50,.3)}
+#luce[hidden]{display:none}
+#luce p{margin:0;font-size:15px;line-height:1.4}
+#luce div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#luce button{border:0;background:none;color:#1257ad;font-weight:600;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:var(--giorno)}
+input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:var(--giorno)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-8px;border-radius:50%;background:var(--sole);border:3px solid #fff;box-shadow:0 2px 8px rgba(8,22,50,.45)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--sole);border:3px solid #fff;box-shadow:0 2px 8px rgba(8,22,50,.45)}
+#basso{position:absolute;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom,0px));width:min(760px,calc(100% - 24px));display:grid;gap:10px;justify-items:center}
+#frase{margin:0;text-align:center;color:#fff;font-weight:500;font-size:17px;line-height:1.35;text-wrap:balance;background:rgba(10,26,56,.62);padding:8px 16px;border-radius:14px}
+#cerca{position:relative;width:min(640px,100%);display:flex;background:#fff;border-radius:32px;padding:6px;box-shadow:0 12px 40px rgba(8,22,50,.36)}
+#cerca input{flex:1;border:0;background:none;color:var(--ink);font:500 18px/1.2 Inter,sans-serif;padding:0 8px 0 18px;height:52px;border-radius:26px;outline:0}
+#cerca:focus-within{box-shadow:0 0 0 3px var(--sole),0 12px 40px rgba(8,22,50,.36)}
+#cerca input::placeholder{color:#5d6b84;opacity:1}
+#cerca button{flex:none;border:0;border-radius:26px;background:var(--sole);color:var(--ink);font-weight:700;font-size:17px;padding:0 22px;height:52px;cursor:pointer}
+#cerca button:hover{background:#ffd865}
+#lista{position:absolute;left:8px;right:8px;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 14px 44px rgba(8,22,50,.36)}
+#lista[hidden]{display:none}
+#lista li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 14px;border-radius:12px;cursor:pointer}
+#lista li b{font-weight:600;font-size:17px}#lista li span{color:#55637c;font-size:14px;text-align:right}
+#lista li[aria-selected=true],#lista li:hover{background:#fff1c4}
+#lista .no{cursor:default;background:none}
+#azioni{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#azioni:empty{display:none}
+#azioni a,#azioni button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:rgba(10,26,56,.72);color:#fff;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer}
+#azioni a:hover,#azioni button:hover{background:rgba(10,26,56,.92)}
+#attesa{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--sole);transform:scaleX(0);transform-origin:0 0;transition:transform .5s,opacity .6s}
+.corta{display:none}
+main>section{padding:clamp(48px,7vw,104px) max(5vw,20px)}
+#cosa{display:grid;gap:18px 6vw;grid-template-columns:minmax(0,1fr);background:#e9b44c;color:#14213a}
+#cosa h2{font:400 clamp(44px,8vw,112px)/.88 var(--b);margin:0;text-wrap:balance}
+#cosa p{margin:0;font-size:clamp(18px,1.5vw,22px);line-height:1.5;max-width:34em;font-weight:450}
+#cosa p+p{margin-top:14px}
+#tutti h2{font:italic 400 clamp(34px,4.6vw,60px)/1.05 var(--s);margin:0;text-wrap:balance}
+#tutti>p{margin:10px 0 0;color:var(--tenue);max-width:40em}
+.mun{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 28px;padding:26px 0 22px;border-top:1px solid rgba(244,241,234,.16)}
+#elenco{margin-top:36px}
+.mun h3{margin:0;font:500 15px/1.5 Inter,sans-serif;color:var(--tenue)}
+.mun div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;margin:0 -4px}
+.mun button{border:0;background:none;padding:7px 4px;cursor:pointer;color:var(--tenue);font-size:15px;line-height:1.3;text-align:left}
+.mun button.g{font:400 clamp(28px,3vw,40px)/1 var(--b);color:var(--testo);letter-spacing:.01em;padding:5px 4px}
+.mun button:hover{color:var(--sole)}
+footer{padding:36px max(5vw,20px) max(36px,env(safe-area-inset-bottom,0px));border-top:1px solid rgba(244,241,234,.16);display:grid;gap:22px 48px;font-size:15px;color:var(--tenue)}
+footer p{margin:0}footer a{color:var(--testo);text-underline-offset:3px}
+.soc{display:flex;flex-wrap:wrap;gap:2px 18px;margin:6px 0 0}.soc span{display:inline-flex;gap:8px;min-height:40px;align-items:center}
+.cr{font-size:13px;line-height:1.5}
+@media (min-width:860px){#cosa{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end}.mun{grid-template-columns:150px minmax(0,1fr)}.mun h3{padding-top:12px}footer{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}#basso{bottom:30px}.marca b{font-size:36px}}
+@media (max-width:560px){#cerca button{padding:0 18px}#cerca input{padding-left:16px;font-size:17px}#frase{font-size:16px}.lunga{display:none}.corta{display:inline}.marca span{font-size:14px;max-width:15em}#azioni{gap:6px}#azioni a,#azioni button{padding:0 11px;font-size:14px}#frase{font-size:15px;padding:8px 12px}}
+@media (max-height:620px) and (min-width:700px){#frase{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#nome .n b,#nome .su,.t{transition:none!important}}
+</style>
+</head>
+<body>
+<section id="scena" aria-label="Roma in tre dimensioni">
+ <div id="cielo"></div><canvas id="stelle" aria-hidden="true"></canvas>
+ <div id="nome"><h1 aria-live="polite"><span class="su" id="su">Da lontano,</span> <span class="n" id="n"><b>Roma</b></span></h1></div>
+ <canvas id="c" role="img" aria-label="Il plastico di Roma con gli edifici veri della città. Trascina per girare la vista."></canvas>
+ <div id="targhe"></div>
+ <header id="alto">
+  <div class="marca"><b>Quartieri News</b><span>Il giornale di ogni quartiere di Roma. Apre presto.</span></div>
+  <button id="ora" type="button" aria-expanded="false" aria-controls="luce"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><span id="orol">Roma</span></button>
+ </header>
+ <div id="luce" hidden><p id="lucet">La luce è quella che c'è adesso a Roma. Spostala.</p><input type="range" id="minuti" min="0" max="1439" step="1" aria-label="Ora del giorno"><div><b id="orab"></b><button type="button" id="adesso">Torna ad adesso</button></div></div>
+ <div id="basso">
+  <p id="frase">Questa è Roma, edificio per edificio. Scrivi il tuo quartiere e ci voliamo dentro.</p>
+  <div id="azioni"></div>
+  <form id="cerca" role="search" autocomplete="off"><input id="q" type="text" inputmode="search" enterkeyhint="go" placeholder="Il tuo quartiere" aria-label="Scrivi il tuo quartiere" role="combobox" aria-expanded="false" aria-controls="lista" aria-autocomplete="list" autocapitalize="words" spellcheck="false"><button type="submit">Portami lì</button><ul id="lista" role="listbox" hidden></ul></form>
+ </div>
+ <div id="attesa"></div>
+</section>
+<main>
+ <section id="cosa"><h2>Ogni quartiere avrà la sua pagina. Anche il tuo.</h2><div><p>Quartieri News racconta Roma un quartiere alla volta: notizie, storie, persone ed eventi a due passi da casa.</p><p>Dal centro al mare, da Cesano a Trigoria. Il quartiere famoso e quello che sul giornale non finisce mai.</p></div></section>
+ <section id="tutti"><h2>Ci siamo tutti</h2><p>Tocca un nome e ci voliamo sopra. Manca il tuo? Scrivici a <a href="mailto:info@quartierinews.it">info@quartierinews.it</a> e lo aggiungiamo.</p><div id="elenco"></div></section>
+</main>
+<footer>
+ <div><p>Intanto ci leggi sui social:</p><div class="soc" id="soc"></div></div>
+ <div class="cr"><p>© 2026 Quartieri News, Roma. <a href="mailto:info@quartierinews.it">info@quartierinews.it</a></p><p>Edifici, acque e parchi: <a href="https://geoportale.comune.roma.it/">Geoportale di Roma Capitale</a>. Nomi dei luoghi, costa e Raccordo: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. Alberi e auto sono decorativi. Questa pagina non usa cookie e non traccia le visite.</p></div>
+</footer>
+<script>__EARCUT__</script>
+<script>
+__MOTORE__
+</script>
+<script>
+const DATI=__DATI__;
+__PAGINA__
+</script>
+</body>
+</html>
